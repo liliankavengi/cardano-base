@@ -78,12 +78,12 @@ instance KnownNat t => KESAlgorithm (MockKES t) where
   data SigKES (MockKES t)
     = SigMockKES !(Hash ShortHash ()) !(SignKeyKES (MockKES t))
     deriving stock (Show, Eq, Generic)
-    deriving anyclass (NoThunks)
+    deriving anyclass (NoThunks, NFData)
 
   data SignKeyKES (MockKES t)
     = SignKeyMockKES !(VerKeyKES (MockKES t)) !Period
     deriving stock (Show, Eq, Generic)
-    deriving anyclass (NoThunks)
+    deriving anyclass (NoThunks, NFData)
 
   --
   -- Metadata and basic key operations
@@ -174,7 +174,7 @@ instance KnownNat t => UnsoundPureKESAlgorithm (MockKES t) where
   data UnsoundPureSignKeyKES (MockKES t)
     = UnsoundPureSignKeyMockKES !(VerKeyKES (MockKES t)) !Period
     deriving stock (Show, Eq, Generic)
-    deriving anyclass (NoThunks)
+    deriving anyclass (NoThunks, NFData)
 
   unsoundPureDeriveVerKeyKES (UnsoundPureSignKeyMockKES vk _) = vk
 

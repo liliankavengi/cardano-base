@@ -11,6 +11,7 @@ module Cardano.Crypto.VRF.NeverUsed (
 )
 where
 
+import Control.DeepSeq (NFData)
 import GHC.Generics (Generic)
 import NoThunks.Class (NoThunks)
 
@@ -24,13 +25,13 @@ data NeverVRF
 
 instance VRFAlgorithm NeverVRF where
   data VerKeyVRF NeverVRF = NeverUsedVerKeyVRF
-    deriving (Show, Eq, Generic, NoThunks)
+    deriving (Show, Eq, Generic, NoThunks, NFData)
 
   data SignKeyVRF NeverVRF = NeverUsedSignKeyVRF
-    deriving (Show, Eq, Generic, NoThunks)
+    deriving (Show, Eq, Generic, NoThunks, NFData)
 
   data CertVRF NeverVRF = NeverUsedCertVRF
-    deriving (Show, Eq, Ord, Generic, NoThunks)
+    deriving (Show, Eq, Ord, Generic, NoThunks, NFData)
 
   algorithmNameVRF _ = "never"
 

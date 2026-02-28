@@ -13,6 +13,7 @@ module Cardano.Crypto.KES.NeverUsed (
 )
 where
 
+import Control.DeepSeq (NFData)
 import GHC.Generics (Generic)
 import NoThunks.Class (NoThunks)
 
@@ -28,13 +29,13 @@ instance KESAlgorithm NeverKES where
   type SeedSizeKES NeverKES = 0
 
   data VerKeyKES NeverKES = NeverUsedVerKeyKES
-    deriving (Show, Eq, Generic, NoThunks)
+    deriving (Show, Eq, Generic, NoThunks, NFData)
 
   data SigKES NeverKES = NeverUsedSigKES
-    deriving (Show, Eq, Generic, NoThunks)
+    deriving (Show, Eq, Generic, NoThunks, NFData)
 
   data SignKeyKES NeverKES = NeverUsedSignKeyKES
-    deriving (Show, Eq, Generic, NoThunks)
+    deriving (Show, Eq, Generic, NoThunks, NFData)
 
   algorithmNameKES _ = "never"
 
@@ -67,7 +68,7 @@ instance UnsoundKESAlgorithm NeverKES where
 
 instance UnsoundPureKESAlgorithm NeverKES where
   data UnsoundPureSignKeyKES NeverKES = NeverUsedUnsoundPureSignKeyKES
-    deriving (Show, Eq, Generic, NoThunks)
+    deriving (Show, Eq, Generic, NoThunks, NFData)
 
   unsoundPureSignKES = error "KES not available"
   unsoundPureGenKeyKES _ = NeverUsedUnsoundPureSignKeyKES

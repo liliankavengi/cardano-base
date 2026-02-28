@@ -86,6 +86,10 @@ class
   , NoThunks (CertVRF v)
   , NoThunks (VerKeyVRF v)
   , NoThunks (SignKeyVRF v)
+  , NFData (CertVRF v)
+  , NFData (VerKeyVRF v)
+  , NFData (SignKeyVRF v)
+
   ) =>
   VRFAlgorithm v
   where

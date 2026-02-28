@@ -12,6 +12,7 @@ module Cardano.Crypto.DSIGN.NeverUsed (
 )
 where
 
+import Control.DeepSeq (NFData)
 import GHC.Generics (Generic)
 
 import NoThunks.Class (NoThunks)
@@ -31,13 +32,13 @@ instance DSIGNAlgorithm NeverDSIGN where
   type SigSizeDSIGN NeverDSIGN = 0
 
   data VerKeyDSIGN NeverDSIGN = NeverUsedVerKeyDSIGN
-    deriving (Show, Eq, Generic, NoThunks)
+    deriving (Show, Eq, Generic, NoThunks, NFData)
 
   data SignKeyDSIGN NeverDSIGN = NeverUsedSignKeyDSIGN
-    deriving (Show, Eq, Generic, NoThunks)
+    deriving (Show, Eq, Generic, NoThunks, NFData)
 
   data SigDSIGN NeverDSIGN = NeverUsedSigDSIGN
-    deriving (Show, Eq, Generic, NoThunks)
+    deriving (Show, Eq, Generic, NoThunks, NFData)
 
   algorithmNameDSIGN _ = "never"
 
